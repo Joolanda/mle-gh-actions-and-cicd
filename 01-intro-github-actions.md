@@ -88,3 +88,25 @@ def add(a, b):
     ![](./images/pr-check.png)
 
 Often there are some checks that will run next to pytest. For example, if you have a linter, it will run and check if your code is formatted correctly. One example is [Black](https://black.readthedocs.io/en/stable/integrations/github_actions.html). It has also extensions or plugins for many IDEs like VSCode, PyCharm, etc.
+
+
+## Evidence of completion (DVC + CI)
+
+### GCS bucket created (DVC remote storage)
+- Bucket name: `jolanda-dvc-green-taxi-2025-01-1772120609`
+- Storage URL: `gs://jolanda-dvc-green-taxi-2025-01-1772120609/`
+- Verified with:
+  - `gcloud storage buckets describe gs://jolanda-dvc-green-taxi-2025-01-1772120609`
+
+### DVC remote configured
+- DVC remote points to the bucket:
+  - `dvc remote add -d myremote gs://jolanda-dvc-green-taxi-2025-01-1772120609/`
+- Config committed:
+  - `.dvc/config` committed to Git
+
+### GitHub Actions CI on PR
+- Workflow file present: `.github/workflows/test.yml`
+- PR opened into `main` and checks ran successfully:
+  - GitHub Actions status: ✅ success (pytest)
+
+see also: https://github.com/Joolanda/mle-gh-actions-and-cicd-new-repo/
